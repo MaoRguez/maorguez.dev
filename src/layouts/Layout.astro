@@ -2,29 +2,32 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import { profile } from '../data/profile';
+import { getContent, getLang, languages, localePath, type Lang } from '../data/profile';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
+const lang = getLang(Astro.currentLocale);
+const { profile } = getContent(lang);
 
-const {
-  title = `${profile.name} · ${profile.role}`,
-  description = profile.tagline,
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, profile.url);
+const title = `${profile.name} · ${profile.role}`;
+const description = profile.tagline;
+const canonical = new URL(localePath(lang), profile.url);
 const ogImage = new URL(profile.avatar, profile.url);
+const ogLocale: Record<Lang, string> = { es: 'es_CO', en: 'en_US' };
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+  lang: l,
+  href: new URL(localePath(l), profile.url).href,
+}));
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', profile.url)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0b0d10" />
     <meta name="author" content={profile.name} />
@@ -34,7 +37,10 @@ const ogImage = new URL(profile.avatar, profile.url);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="es_CO" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {alternates.filter((a) => a.lang !== lang).map((a) => (
+      <meta property="og:locale:alternate" content={ogLocale[a.lang]} />
+    ))}
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:creator" content="@MaoRguez" />
 
@@ -43,6 +49,7 @@ const ogImage = new URL(profile.avatar, profile.url);
       '@type': 'Person',
       name: profile.name,
       jobTitle: profile.role,
+      worksFor: { '@type': 'Organization', name: 'Bancolombia' },
       url: profile.url,
       image: ogImage.href,
       address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },

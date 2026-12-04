@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Timeline from './Timeline.astro';
+import Contact from './Contact.astro';
+import ProjectGrid from './ProjectGrid';
+import { getContent, getLang } from '../data/profile';
+
+const { profile, projects, t } = getContent(getLang(Astro.currentLocale));
+const year = new Date().getFullYear();
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title"><span>02.</span> {t.nav.projects}</h2>
+        <ProjectGrid client:visible projects={projects} t={t.projectsUi} />
+        <p class="more">
+          <a href="https://github.com/MaoRguez?tab=repositories" target="_blank" rel="noopener noreferrer">
+            {t.allRepos}
+          </a>
+        </p>
+      </div>
+    </section>
+    <Timeline />
+    <Contact />
+  </main>
+  <footer>
+    <div class="container">
+      <p class="mono">© {year} {profile.name} · {t.footer}</p>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .more {
+    margin: 28px 0 0;
+    text-align: center;
+  }
+  .more a {
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+  .more a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  footer p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>

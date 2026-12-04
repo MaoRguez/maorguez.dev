@@ -1,10 +1,11 @@
 ---
-import { profile, skills } from '../data/profile';
+import { getContent, getLang } from '../data/profile';
+const { profile, skills, t } = getContent(getLang(Astro.currentLocale));
 ---
 
-<section id="sobre-mi">
+<section id="about">
   <div class="container">
-    <h2 class="section-title"><span>01.</span> Sobre mí</h2>
+    <h2 class="section-title"><span>01.</span> {t.nav.about}</h2>
     <div class="grid">
       <div class="text">
         {profile.about.map((p) => <p>{p}</p>)}

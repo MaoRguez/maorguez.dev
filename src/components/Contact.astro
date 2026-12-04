@@ -1,21 +1,19 @@
 ---
-import { profile } from '../data/profile';
+import { getContent, getLang } from '../data/profile';
 import Icon from './Icon.astro';
 
+const { profile, t } = getContent(getLang(Astro.currentLocale));
 const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
 ---
 
-<section id="contacto">
+<section id="contact">
   <div class="container box">
-    <p class="mono kicker"><span>04.</span> Contacto</p>
-    <h2>¿Trabajamos juntos?</h2>
-    <p class="lead">
-      Estoy abierto a nuevos proyectos, colaboraciones y oportunidades como desarrollador
-      front-end. Escríbeme y te respondo pronto.
-    </p>
+    <p class="mono kicker"><span>04.</span> {t.nav.contact}</p>
+    <h2>{t.contactTitle}</h2>
+    <p class="lead">{t.contactLead}</p>
     <div class="actions">
       <a class="btn btn-primary" href={linkedin.href} target="_blank" rel="noopener noreferrer">
-        <Icon name="linkedin" size={18} /> Escríbeme en LinkedIn
+        <Icon name="linkedin" size={18} /> {t.writeLinkedin}
       </a>
       {profile.socials.filter((s) => s.icon !== 'linkedin').map((s) => (
         <a class="btn" href={s.href} target="_blank" rel="noopener noreferrer">

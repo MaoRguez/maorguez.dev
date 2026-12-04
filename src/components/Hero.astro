@@ -1,19 +1,21 @@
 ---
-import { profile } from '../data/profile';
+import { getContent, getLang } from '../data/profile';
 import Icon from './Icon.astro';
+
+const { profile, t } = getContent(getLang(Astro.currentLocale));
 ---
 
 <section class="hero">
   <div class="container grid">
     <div>
-      <p class="hello mono">Hola, soy</p>
+      <p class="hello mono">{t.hello}</p>
       <h1>{profile.name}</h1>
       <p class="role">{profile.role}<span class="dot">.</span></p>
       <p class="tagline">{profile.tagline}</p>
       <p class="loc"><Icon name="pin" size={16} /> {profile.location}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#proyectos">Ver proyectos <Icon name="arrow" size={16} /></a>
-        <a class="btn" href="#contacto">Contactar</a>
+        <a class="btn btn-primary" href="#projects">{t.seeProjects} <Icon name="arrow" size={16} /></a>
+        <a class="btn" href="#contact">{t.contactBtn}</a>
       </div>
       <ul class="socials">
         {profile.socials.map((s) => (
@@ -26,7 +28,7 @@ import Icon from './Icon.astro';
       </ul>
     </div>
     <div class="avatar-wrap">
-      <img src={profile.avatar} alt={`Foto de ${profile.name}`} width="280" height="280" />
+      <img src={profile.avatar} alt={`${t.photoAlt} ${profile.name}`} width="280" height="280" />
     </div>
   </div>
 </section>

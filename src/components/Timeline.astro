@@ -1,15 +1,17 @@
 ---
-import { experience, education, type TimelineItem } from '../data/profile';
+import { getContent, getLang, type TimelineItem } from '../data/profile';
+
+const { experience, education, t } = getContent(getLang(Astro.currentLocale));
 
 const columns: { heading: string; items: TimelineItem[] }[] = [
-  { heading: 'Experiencia', items: experience },
-  { heading: 'Educación', items: education },
+  { heading: t.experience, items: experience },
+  { heading: t.education, items: education },
 ];
 ---
 
-<section id="trayectoria">
+<section id="journey">
   <div class="container">
-    <h2 class="section-title"><span>03.</span> Trayectoria</h2>
+    <h2 class="section-title"><span>03.</span> {t.nav.journey}</h2>
     <div class="cols">
       {columns.map((col) => (
         <div>

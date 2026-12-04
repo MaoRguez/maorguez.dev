@@ -1,24 +1,44 @@
 ---
+import { getContent, getLang, localePath, type Lang } from '../data/profile';
+
+const lang = getLang(Astro.currentLocale);
+const { t } = getContent(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+
 const links = [
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#trayectoria', label: 'Trayectoria' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#about', label: t.nav.about },
+  { href: '#projects', label: t.nav.projects },
+  { href: '#journey', label: t.nav.journey },
+  { href: '#contact', label: t.nav.contact },
 ];
 ---
 
 <header class="header">
   <div class="container inner">
-    <a href="/" class="logo mono" aria-label="Inicio">
+    <a href={localePath(lang)} class="logo mono" aria-label={t.home}>
       <span class="accent">~/</span>maorguez<span class="cursor">_</span>
     </a>
-    <nav aria-label="Principal">
-      <ul>
-        {links.map((l) => (
-          <li><a href={l.href}>{l.label}</a></li>
-        ))}
-      </ul>
-    </nav>
+    <div class="right">
+      <nav aria-label={t.mainNav}>
+        <ul>
+          {links.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a
+        class="lang mono"
+        href={localePath(other)}
+        hreflang={other}
+        lang={other}
+        aria-label={t.switchLang}
+        title={t.switchLang}
+      >
+        <span class:list={{ active: lang === 'es' }}>ES</span>
+        <span class="sep">/</span>
+        <span class:list={{ active: lang === 'en' }}>EN</span>
+      </a>
+    </div>
   </div>
 </header>
 
@@ -52,6 +72,11 @@ const links = [
   @keyframes blink {
     50% { opacity: 0; }
   }
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
   ul {
     display: flex;
     gap: 28px;
@@ -66,6 +91,26 @@ const links = [
   }
   nav a:hover {
     color: var(--text);
+  }
+  .lang {
+    display: inline-flex;
+    gap: 4px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: border-color 0.15s ease;
+  }
+  .lang:hover {
+    border-color: var(--accent);
+  }
+  .lang .active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sep {
+    opacity: 0.5;
   }
   @media (max-width: 680px) {
     nav { display: none; }
