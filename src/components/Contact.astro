@@ -1,0 +1,54 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+
+const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
+---
+
+<section id="contacto">
+  <div class="container box">
+    <p class="mono kicker"><span>04.</span> Contacto</p>
+    <h2>¿Trabajamos juntos?</h2>
+    <p class="lead">
+      Estoy abierto a nuevos proyectos, colaboraciones y oportunidades como desarrollador
+      front-end. Escríbeme y te respondo pronto.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href={linkedin.href} target="_blank" rel="noopener noreferrer">
+        <Icon name="linkedin" size={18} /> Escríbeme en LinkedIn
+      </a>
+      {profile.socials.filter((s) => s.icon !== 'linkedin').map((s) => (
+        <a class="btn" href={s.href} target="_blank" rel="noopener noreferrer">
+          <Icon name={s.icon} size={18} /> {s.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .box {
+    text-align: center;
+    max-width: 640px;
+  }
+  .kicker {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 0.92rem;
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: -0.03em;
+  }
+  .lead {
+    margin: 0 0 32px;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

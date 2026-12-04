@@ -1,0 +1,18 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	"name": "maorguez-dev",
+	"routes": [
+		{ "pattern": "maorguez.dev", "custom_domain": true },
+		{ "pattern": "www.maorguez.dev", "custom_domain": true }
+	],
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	}
+}
