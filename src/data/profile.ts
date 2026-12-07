@@ -25,14 +25,14 @@ const role: L = { es: 'Ingeniero de Software', en: 'Software Engineer' };
 const location: L = { es: 'Bogotá, Colombia', en: 'Bogotá, Colombia' };
 
 const tagline: L = {
-  es: 'Ingeniero de software en Bancolombia, con más de 5 años construyendo aplicaciones web con React, TypeScript y el stack MERN.',
-  en: 'Software engineer at Bancolombia with 5+ years building web applications with React, TypeScript and the MERN stack.',
+  es: 'Ingeniero de software en Bancolombia con más de 5 años de experiencia: llevo aplicaciones de cero a producción, desde el front-end en Angular y React hasta microservicios en Java, APIs REST y DevOps.',
+  en: 'Software engineer at Bancolombia with 5+ years of experience taking applications from scratch to production, from Angular and React front-ends to Java microservices, REST APIs and DevOps.',
 };
 
 const about: L[] = [
   {
-    es: 'Soy Ingeniero de Sistemas y llevo más de 5 años trabajando como ingeniero de software. Hoy formo parte de Bancolombia. Trabajo principalmente con el stack MERN (MongoDB, Express, React y Node.js) y TypeScript, y me gusta construir interfaces claras, rápidas y accesibles.',
-    en: "I'm a Systems Engineer and I've been working as a software engineer for more than 5 years, currently at Bancolombia. I work mainly with the MERN stack (MongoDB, Express, React and Node.js) and TypeScript, and I enjoy building clear, fast and accessible interfaces.",
+    es: 'Soy Ingeniero de Sistemas y desde 2021 trabajo como ingeniero de software en Bancolombia. Allí participo en todo el ciclo de vida del software: diseño, desarrollo, pruebas, despliegue y operación. He construido aplicaciones desde cero hasta producción, integrando front-ends en Angular con el back-end mediante APIs REST y microservicios en Java, con prácticas DevOps y gestión de vulnerabilidades para mantener el software seguro.',
+    en: "I'm a Systems Engineer and I've worked as a software engineer at Bancolombia since 2021. There I take part in the whole software lifecycle: design, development, testing, deployment and operations. I've built applications from scratch to production, integrating Angular front-ends with the back end through REST APIs and Java microservices, applying DevOps practices and vulnerability management to keep the software secure.",
   },
   {
     es: 'También tengo una larga trayectoria en la docencia universitaria: he dictado clases de Seguridad Informática e Informática Forense, y soy Especialista en Docencia Universitaria. Esa experiencia me hizo proactivo, asertivo y bueno guiando equipos.',
@@ -40,10 +40,10 @@ const about: L[] = [
   },
 ];
 
-const skills: { group: L; items: string[] }[] = [
-  { group: { es: 'Front-end', en: 'Front-end' }, items: ['React', 'TypeScript', 'JavaScript', 'Next.js', 'Angular', 'HTML5', 'CSS3'] },
-  { group: { es: 'Back-end', en: 'Back-end' }, items: ['Node.js', 'Express', 'MongoDB', 'MySQL', 'Firebase'] },
-  { group: { es: 'Herramientas', en: 'Tools' }, items: ['Git', 'GitHub', 'Jest', 'Webpack', 'Sass', 'Figma', 'Scrum', 'Cloudflare'] },
+const skills: { group: L; items: (L | string)[] }[] = [
+  { group: { es: 'Front-end', en: 'Front-end' }, items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'Next.js', 'HTML5', 'CSS3'] },
+  { group: { es: 'Back-end', en: 'Back-end' }, items: ['Java', { es: 'Microservicios', en: 'Microservices' }, { es: 'APIs REST', en: 'REST APIs' }, 'Node.js', 'Express', 'MongoDB', 'MySQL', 'Firebase'] },
+  { group: { es: 'Herramientas', en: 'Tools' }, items: ['DevOps', 'CI/CD', { es: 'Gestión de vulnerabilidades', en: 'Vulnerability management' }, 'Git', 'GitHub', 'Jest', 'Webpack', 'Sass', 'Figma', 'Scrum', 'Cloudflare'] },
 ];
 
 type RawTimelineItem = { title: L; place: string; period: L; text: L };
@@ -54,8 +54,8 @@ const experience: RawTimelineItem[] = [
     place: 'Bancolombia',
     period: { es: 'Jul 2021 — Actualidad', en: 'Jul 2021 — Present' },
     text: {
-      es: 'Ingeniero de software de tiempo completo en Bancolombia, en Bogotá.',
-      en: 'Full-time software engineer at Bancolombia in Bogotá.',
+      es: 'Desarrollo de aplicaciones de punta a punta, de cero a producción: front-end en Angular, integración con el back-end mediante APIs REST y microservicios en Java, pipelines DevOps y gestión de vulnerabilidades, a lo largo de todo el ciclo de vida del software.',
+      en: 'End-to-end application development, from scratch to production: Angular front-ends, back-end integration through REST APIs and Java microservices, DevOps pipelines and vulnerability management across the whole software lifecycle.',
     },
   },
   {
@@ -324,7 +324,7 @@ export function getContent(lang: Lang) {
       tagline: tagline[lang],
       about: about.map((p) => p[lang]),
     },
-    skills: skills.map((s) => ({ group: s.group[lang], items: s.items })),
+    skills: skills.map((s) => ({ group: s.group[lang], items: s.items.map((i) => pick(i, lang)) })),
     experience: tl(experience),
     education: tl(education),
     projects: projects.map((p) => ({ ...p, name: pick(p.name, lang), description: p.description[lang] })),
