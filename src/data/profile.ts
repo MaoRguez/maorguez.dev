@@ -25,14 +25,18 @@ const role: L = { es: 'Ingeniero de Software', en: 'Software Engineer' };
 const location: L = { es: 'Bogotá, Colombia', en: 'Bogotá, Colombia' };
 
 const tagline: L = {
-  es: 'Ingeniero de software en Bancolombia con más de 5 años de experiencia: llevo aplicaciones de cero a producción, desde el front-end en Angular y React hasta microservicios en Java, APIs REST y DevOps.',
-  en: 'Software engineer at Bancolombia with 5+ years of experience taking applications from scratch to production, from Angular and React front-ends to Java microservices, REST APIs and DevOps.',
+  es: 'Ingeniero de software en Bancolombia con más de 5 años de experiencia llevando aplicaciones de cero a producción: front-end en Angular y React, APIs y microservicios en Java, con foco en seguridad, rendimiento y confiabilidad.',
+  en: 'Software engineer at Bancolombia with 5+ years of experience taking applications from scratch to production: Angular and React front-ends, APIs and Java microservices, with a focus on security, performance and reliability.',
 };
 
 const about: L[] = [
   {
-    es: 'Soy Ingeniero de Sistemas y desde 2021 trabajo como ingeniero de software en Bancolombia. Allí participo en todo el ciclo de vida del software: diseño, desarrollo, pruebas, despliegue y operación. He construido aplicaciones desde cero hasta producción, integrando front-ends en Angular con el back-end mediante APIs REST y microservicios en Java, con prácticas DevOps y gestión de vulnerabilidades para mantener el software seguro.',
-    en: "I'm a Systems Engineer and I've worked as a software engineer at Bancolombia since 2021. There I take part in the whole software lifecycle: design, development, testing, deployment and operations. I've built applications from scratch to production, integrating Angular front-ends with the back end through REST APIs and Java microservices, applying DevOps practices and vulnerability management to keep the software secure.",
+    es: 'Soy Ingeniero de Sistemas y desde 2021 trabajo como ingeniero de software en Bancolombia, donde participo en todo el ciclo de vida del software: diseño, desarrollo, pruebas, despliegue y operación. He llevado aplicaciones de cero a producción, construyendo componentes mantenibles y accesibles en Angular e integrándolos con el back-end mediante APIs REST y microservicios en Java, con patrones de resiliencia para sistemas distribuidos.',
+    en: "I'm a Systems Engineer and since 2021 I've worked as a software engineer at Bancolombia, where I take part in the whole software lifecycle: design, development, testing, deployment and operations. I've taken applications from scratch to production, building maintainable, accessible Angular components and integrating them with the back end through REST APIs and Java microservices, using resilience patterns for distributed systems.",
+  },
+  {
+    es: 'Me enfoco en que el software sea seguro, confiable y rápido: aplico prácticas DevSecOps y gestión de vulnerabilidades, observabilidad con métricas, logs y trazas, optimización de rendimiento y pruebas automatizadas. Cuando surge un incidente, analizo la causa raíz para que no se repita, y uso herramientas de IA de forma responsable para investigar y documentar.',
+    en: 'I focus on making software secure, reliable and fast: I apply DevSecOps practices and vulnerability management, observability with metrics, logs and traces, performance optimization and automated testing. When an incident happens I analyze the root cause so it does not recur, and I use AI tools responsibly for research and documentation.',
   },
   {
     es: 'También tengo una larga trayectoria en la docencia universitaria: he dictado clases de Seguridad Informática e Informática Forense, y soy Especialista en Docencia Universitaria. Esa experiencia me hizo proactivo, asertivo y bueno guiando equipos.',
@@ -238,11 +242,86 @@ const projects: RawProject[] = [
   },
 ];
 
+// ---------- Áreas de experiencia ----------
+
+const expertise: { title: L; text: L }[] = [
+  {
+    title: { es: 'Análisis y resolución de incidentes', en: 'Incident analysis & resolution' },
+    text: {
+      es: 'Diagnóstico y resolución de incidentes con análisis de causa raíz, documentación y medidas para evitar que se repitan.',
+      en: 'Diagnosing and resolving incidents through root-cause analysis, documentation and measures to prevent recurrence.',
+    },
+  },
+  {
+    title: { es: 'Seguridad y DevSecOps', en: 'Security & DevSecOps' },
+    text: {
+      es: 'Seguridad y automatización en todo el ciclo de vida del software: gestión de vulnerabilidades y controles preventivos y correctivos.',
+      en: 'Security and automation across the whole software lifecycle: vulnerability management and preventive and corrective controls.',
+    },
+  },
+  {
+    title: { es: 'Conocimiento del producto', en: 'Product knowledge' },
+    text: {
+      es: 'Comprensión de la arquitectura, los requisitos y el propósito de negocio del producto, y del valor que entrega al usuario final.',
+      en: 'Understanding the product’s architecture, requirements and business purpose, and the value it delivers to end users.',
+    },
+  },
+  {
+    title: { es: 'APIs y sistemas distribuidos', en: 'APIs & distributed systems' },
+    text: {
+      es: 'Diseño e integración de APIs con contratos y versionamiento, integración síncrona y asíncrona (mensajería, eventos) y resiliencia: reintentos, circuit breakers, timeouts e idempotencia.',
+      en: 'Designing and integrating APIs with contracts and versioning, sync and async integration (messaging, events) and resilience: retries, circuit breakers, timeouts and idempotency.',
+    },
+  },
+  {
+    title: { es: 'Arquitectura de componentes', en: 'Component architecture' },
+    text: {
+      es: 'Componentes mantenibles, escalables y desacoplados, con patrones de diseño y código testeable y sostenible en el tiempo.',
+      en: 'Maintainable, scalable and decoupled components built with design patterns and testable, sustainable code.',
+    },
+  },
+  {
+    title: { es: 'UX, UI y accesibilidad', en: 'UX, UI & accessibility' },
+    text: {
+      es: 'Interfaces usables, accesibles e inclusivas: diseño responsive, design systems, librerías de componentes e internacionalización.',
+      en: 'Usable, accessible and inclusive interfaces: responsive design, design systems, component libraries and internationalization.',
+    },
+  },
+  {
+    title: { es: 'IA aplicada', en: 'Applied AI' },
+    text: {
+      es: 'Uso responsable de herramientas de IA para investigar, analizar, resolver problemas y documentar, validando siempre la información.',
+      en: 'Responsible use of AI tools for research, analysis, problem solving and documentation, always validating the output.',
+    },
+  },
+  {
+    title: { es: 'Observabilidad y confiabilidad', en: 'Observability & reliability' },
+    text: {
+      es: 'Métricas, logs y trazas; prácticas SRE con SLIs, SLOs y error budgets, alertas efectivas y postmortems.',
+      en: 'Metrics, logs and traces; SRE practices with SLIs, SLOs and error budgets, effective alerting and postmortems.',
+    },
+  },
+  {
+    title: { es: 'Rendimiento', en: 'Performance' },
+    text: {
+      es: 'Profiling y análisis de cuellos de botella, caching, carga diferida y artefactos más livianos para una experiencia fluida.',
+      en: 'Profiling and bottleneck analysis, caching, lazy loading and lighter bundles for a smooth user experience.',
+    },
+  },
+  {
+    title: { es: 'Pruebas y calidad', en: 'Testing & quality' },
+    text: {
+      es: 'Pruebas unitarias, de integración y de aceptación, automatizadas y complementadas con análisis estático de código.',
+      en: 'Unit, integration and acceptance tests, automated and backed by static code analysis.',
+    },
+  },
+];
+
 // ---------- Textos de la interfaz ----------
 
 const ui = {
   es: {
-    nav: { about: 'Sobre mí', projects: 'Proyectos', journey: 'Trayectoria', contact: 'Contacto' },
+    nav: { about: 'Sobre mí', expertise: 'Especialidades', projects: 'Proyectos', journey: 'Trayectoria', contact: 'Contacto' },
     home: 'Inicio',
     mainNav: 'Principal',
     hello: 'Hola, soy',
@@ -250,6 +329,7 @@ const ui = {
     seeProjects: 'Ver proyectos',
     contactBtn: 'Contactar',
     experience: 'Experiencia',
+    expertiseLead: 'Las áreas en las que me especializo como ingeniero de software.',
     education: 'Educación',
     allRepos: 'Ver todos los repositorios en GitHub →',
     contactTitle: '¿Trabajamos juntos?',
@@ -268,7 +348,7 @@ const ui = {
     },
   },
   en: {
-    nav: { about: 'About', projects: 'Projects', journey: 'Journey', contact: 'Contact' },
+    nav: { about: 'About', expertise: 'Expertise', projects: 'Projects', journey: 'Journey', contact: 'Contact' },
     home: 'Home',
     mainNav: 'Main',
     hello: "Hi, I'm",
@@ -276,6 +356,7 @@ const ui = {
     seeProjects: 'See projects',
     contactBtn: 'Get in touch',
     experience: 'Experience',
+    expertiseLead: 'The areas I specialize in as a software engineer.',
     education: 'Education',
     allRepos: 'See all repositories on GitHub →',
     contactTitle: "Let's work together",
@@ -325,6 +406,7 @@ export function getContent(lang: Lang) {
       about: about.map((p) => p[lang]),
     },
     skills: skills.map((s) => ({ group: s.group[lang], items: s.items.map((i) => pick(i, lang)) })),
+    expertise: expertise.map((e) => ({ title: e.title[lang], text: e.text[lang] })),
     experience: tl(experience),
     education: tl(education),
     projects: projects.map((p) => ({ ...p, name: pick(p.name, lang), description: p.description[lang] })),

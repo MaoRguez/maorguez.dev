@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
 import About from './About.astro';
+import Expertise from './Expertise.astro';
 import Timeline from './Timeline.astro';
 import Contact from './Contact.astro';
 import ProjectGrid from './ProjectGrid';
@@ -17,9 +18,10 @@ const year = new Date().getFullYear();
   <main>
     <Hero />
     <About />
+    <Expertise />
     <section id="projects">
       <div class="container">
-        <h2 class="section-title"><span>02.</span> {t.nav.projects}</h2>
+        <h2 class="section-title"><span>03.</span> {t.nav.projects}</h2>
         <ProjectGrid client:visible projects={projects} t={t.projectsUi} />
         <p class="more">
           <a href="https://github.com/MaoRguez?tab=repositories" target="_blank" rel="noopener noreferrer">
