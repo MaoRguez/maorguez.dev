@@ -4,6 +4,12 @@ import Icon from './Icon.astro';
 
 const { profile, t } = getContent(getLang(Astro.currentLocale));
 const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
+
+// El correo nunca aparece en texto plano en el HTML: va invertido y en base64,
+// y un script lo arma en el navegador. Sin JavaScript se muestra en forma legible.
+const encoded = Buffer.from([...profile.email].reverse().join('')).toString('base64');
+const [user, domain] = profile.email.split('@');
+const readable = `${user} [at] ${domain.replace('.', ' [dot] ')}`;
 ---
 
 <section id="contact">
@@ -11,9 +17,9 @@ const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
     <p class="mono kicker"><span>05.</span> {t.nav.contact}</p>
     <h2>{t.contactTitle}</h2>
     <p class="lead">{t.contactLead}</p>
-    <p class="email mono"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    <p class="email mono"><a href="#contact" data-e={encoded} data-show>{readable}</a></p>
     <div class="actions">
-      <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+      <a class="btn btn-primary" href="#contact" data-e={encoded}>
         <Icon name="mail" size={18} /> {t.writeEmail}
       </a>
       <a class="btn" href={linkedin.href} target="_blank" rel="noopener noreferrer">
@@ -27,6 +33,14 @@ const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
     </div>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-e]').forEach((a) => {
+    const email = [...atob(a.dataset.e!)].reverse().join('');
+    a.href = `mailto:${email}`;
+    if ('show' in a.dataset) a.textContent = email;
+  });
+</script>
 
 <style>
   .box {
