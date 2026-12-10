@@ -60,6 +60,8 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
   <body>
     <slot />
     <!-- Cloudflare Web Analytics -->
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6d6a5d9a987f45db87f74af065b91928"}'></script>
+    {import.meta.env.PROD && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6d6a5d9a987f45db87f74af065b91928"}'></script>
+    )}
   </body>
 </html>

@@ -14,6 +14,7 @@ const base = {
   handle: 'maorguez',
   url: 'https://maorguez.dev',
   avatar: '/avatar.png',
+  email: 'contacto@maorguez.dev',
   socials: [
     { label: 'GitHub', href: 'https://github.com/MaoRguez', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/maorguez/', icon: 'linkedin' },
@@ -335,7 +336,8 @@ const ui = {
     contactTitle: '¿Trabajamos juntos?',
     contactLead:
       'Estoy abierto a nuevos proyectos, colaboraciones y oportunidades como ingeniero de software. Escríbeme y te respondo pronto.',
-    writeLinkedin: 'Escríbeme en LinkedIn',
+    writeEmail: 'Escríbeme',
+    writeLinkedin: 'LinkedIn',
     footer: 'Hecho con Astro y React en Cloudflare',
     switchLang: 'Read in English',
     projectsUi: {
@@ -362,7 +364,8 @@ const ui = {
     contactTitle: "Let's work together",
     contactLead:
       "I'm open to new projects, collaborations and software engineering opportunities. Reach out and I'll get back to you soon.",
-    writeLinkedin: 'Message me on LinkedIn',
+    writeEmail: 'Email me',
+    writeLinkedin: 'LinkedIn',
     footer: 'Built with Astro and React on Cloudflare',
     switchLang: 'Leer en español',
     projectsUi: {

@@ -11,8 +11,12 @@ const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
     <p class="mono kicker"><span>05.</span> {t.nav.contact}</p>
     <h2>{t.contactTitle}</h2>
     <p class="lead">{t.contactLead}</p>
+    <p class="email mono"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
     <div class="actions">
-      <a class="btn btn-primary" href={linkedin.href} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+        <Icon name="mail" size={18} /> {t.writeEmail}
+      </a>
+      <a class="btn" href={linkedin.href} target="_blank" rel="noopener noreferrer">
         <Icon name="linkedin" size={18} /> {t.writeLinkedin}
       </a>
       {profile.socials.filter((s) => s.icon !== 'linkedin').map((s) => (
@@ -40,7 +44,7 @@ const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
     letter-spacing: -0.03em;
   }
   .lead {
-    margin: 0 0 32px;
+    margin: 0 0 12px;
     color: var(--muted);
   }
   .actions {
@@ -48,5 +52,15 @@ const linkedin = profile.socials.find((s) => s.icon === 'linkedin')!;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+  }
+  .email {
+    margin: 0 0 32px;
+    font-size: 0.95rem;
+  }
+  .email a {
+    color: var(--accent);
+  }
+  .email a:hover {
+    text-decoration: underline;
   }
 </style>
