@@ -29,6 +29,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
     {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', profile.url)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0b0d10" />
     <meta name="author" content={profile.name} />
 
@@ -58,5 +59,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
   </head>
   <body>
     <slot />
+    <!-- Cloudflare Web Analytics -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6d6a5d9a987f45db87f74af065b91928"}'></script>
   </body>
 </html>
